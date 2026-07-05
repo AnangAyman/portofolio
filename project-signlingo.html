@@ -209,41 +209,6 @@
                 <div class="caption">Magic Touch Game with real-time prediction, score tracking, and lives system</div>
             </div>
 
-            <!-- Feature cards: Real-Time Landmark Detection -->
-            <h3 data-aos="fade-up">Real-Time Landmark Detection</h3>
-            <p data-aos="fade-up">
-                At the core of every mode is our landmark detection engine. MediaPipe extracts spatial keypoints from
-                face, hands, and upper body — capturing the full gesture context needed for accurate sign recognition.
-            </p>
-            <div class="gallery-grid" data-aos="fade-up" style="max-width: 382px; margin: 2rem auto 3rem;">
-                <div>
-                    <img src="static/signlingo_dynamic.jpeg" alt="Dynamic landmark detection across 4 frames showing MediaPipe keypoint tracking" style="object-fit:contain;height:auto;">
-                    <p class="img-caption">MediaPipe keypoints across a gesture sequence</p>
-                </div>
-            </div>
-            <div class="feat-cards-grid" data-aos="fade-up">
-                <div class="feat-card">
-                    <div class="feat-card-icon">
-                        <i data-lucide="zap" style="width:18px;height:18px;"></i>
-                    </div>
-                    <h4>Ultra-Low Latency</h4>
-                    <p>Inference times of 40–50ms for seamless, real-time sign language recognition in the browser.</p>
-                </div>
-                <div class="feat-card">
-                    <div class="feat-card-icon">
-                        <i data-lucide="scan-face" style="width:18px;height:18px;"></i>
-                    </div>
-                    <h4>Robust Tracking</h4>
-                    <p>Accurate landmark detection even in low-light conditions and cluttered visual backgrounds.</p>
-                </div>
-                <div class="feat-card">
-                    <div class="feat-card-icon">
-                        <i data-lucide="git-branch" style="width:18px;height:18px;"></i>
-                    </div>
-                    <h4>Spatial-Temporal Logic</h4>
-                    <p>Combines spatial point coordinates extracted via MediaPipe with temporal gesture dynamics.</p>
-                </div>
-            </div>
 
             <h3 data-aos="fade-up">Gamified Learning</h3>
             <p data-aos="fade-up">
@@ -283,80 +248,31 @@
             </div>
 
             <h2 data-aos="fade-up">
-                <span class="section-num">05 · Architecture</span>
-                Key Technical Architecture
+                <span class="section-num">05 · AI Deep Dive</span>
+                Research &amp; Architecture
             </h2>
             <p data-aos="fade-up">
-                SignLingo employs a dual-model system tailored to the nature of each sign type.
-                Static alphabet signs are classified using a <strong>Hybrid CNN-LSTM</strong> network, while
-                dynamic gesture signs — which require temporal understanding — are powered by a
-                <strong>MediaPipe-GRU</strong> pipeline I developed for my undergraduate thesis.
+                SignLingo is powered by a dual-model AI system I designed and trained from scratch. The technical
+                architecture and research behind each model are documented in their own dedicated project pages.
             </p>
 
-            <!-- V1: CNN-LSTM -->
-            <h3 data-aos="fade-up">V1 — Hybrid CNN-LSTM (Static Signs)</h3>
-            <p data-aos="fade-up">
-                The original model combines MobileNetV2 for efficient spatial feature extraction with LSTM
-                layers for sequential pattern recognition. Optimized with L2 regularization and post-training
-                quantization, it achieves <strong>95.3% accuracy</strong> on BISINDO static alphabet recognition
-                while staying under 25MB — small enough to run on 4GB RAM devices.
-            </p>
-            <div class="showcase-block" data-aos="fade-up">
-                <img src="static/model_architecture.jpeg" alt="Hybrid CNN-LSTM Architecture">
-                <div class="caption">V1: Hybrid CNN-LSTM Architecture for static sign classification</div>
-            </div>
-
-            <!-- V2: MediaPipe-GRU -->
-            <h3 data-aos="fade-up">V2 — MediaPipe-GRU (Dynamic Signs)</h3>
-            <p data-aos="fade-up">
-                For my undergraduate thesis, I designed a next-generation architecture that eliminates the CNN
-                bottleneck entirely. Raw video frames are processed through MediaPipe to extract 149 spatial
-                landmarks, which are shoulder-normalized for scale invariance. A stacked two-layer GRU network
-                then captures temporal gesture dynamics across 30-frame sequences, achieving
-                <strong>99.8% validation accuracy</strong> on dynamic sign recognition — a significant leap
-                from the original model.
-            </p>
-            <div class="showcase-block" data-aos="fade-up">
-                <img src="static/signlingo_full_gru_architecture.jpeg" alt="MediaPipe-GRU Architecture Pipeline">
-                <div class="caption">V2: End-to-end MediaPipe-GRU pipeline for dynamic gesture recognition</div>
-            </div>
-            <div class="showcase-block" data-aos="fade-up">
-                <img src="static/signlingo_gru_training.jpeg" alt="GRU Model Training History — Loss and Accuracy curves">
-                <div class="caption">GRU training history: converging at 99.8% validation accuracy (best epoch 38)</div>
-            </div>
-
-            <div class="feat-cards-grid" data-aos="fade-up">
-                <div class="feat-card">
-                    <div class="feat-card-icon">
-                        <i data-lucide="circle-check" style="width:18px;height:18px;"></i>
-                    </div>
-                    <h4>Dual-Model System</h4>
-                    <p>CNN-LSTM handles static alphabet signs while MediaPipe-GRU captures temporal dynamics for motion-based gestures.</p>
-                </div>
-                <div class="feat-card">
-                    <div class="feat-card-icon">
-                        <i data-lucide="cpu" style="width:18px;height:18px;"></i>
-                    </div>
-                    <h4>No CNN Bottleneck</h4>
-                    <p>The GRU model bypasses expensive CNN inference by using MediaPipe landmarks directly — higher accuracy with lower compute.</p>
-                </div>
-                <div class="feat-card">
-                    <div class="feat-card-icon">
-                        <i data-lucide="trending-up" style="width:18px;height:18px;"></i>
-                    </div>
-                    <h4>95.3% → 99.8%</h4>
-                    <p>The architectural evolution delivered a 4.5 percentage point accuracy improvement on dynamic sign recognition.</p>
-                </div>
-            </div>
-
-            <div data-aos="fade-up">
-                <a href="project-research.html" class="btn btn-outline btn-sm" style="display:inline-flex;align-items:center;gap:0.5rem;">
-                    <i data-lucide="file-text" style="width:15px;height:15px;"></i> Read the Connected Research Paper
+            <div class="feat-cards-grid" data-aos="fade-up" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+                <a href="project-research.html" class="feat-card" style="text-decoration:none;color:inherit;cursor:pointer;">
+                    <div class="feat-card-icon"><i data-lucide="file-text" style="width:18px;height:18px;"></i></div>
+                    <h4>CNN-LSTM Research Paper</h4>
+                    <p>The formal academic approach to lightweight static sign recognition on extreme low-resource edge devices. 95.3% accuracy.</p>
+                    <span style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">Read Paper <i data-lucide="arrow-right" style="width:13px;height:13px;vertical-align:middle;"></i></span>
+                </a>
+                <a href="project-gru.html" class="feat-card" style="text-decoration:none;color:inherit;cursor:pointer;">
+                    <div class="feat-card-icon"><i data-lucide="cpu" style="width:18px;height:18px;"></i></div>
+                    <h4>MediaPipe-GRU Pipeline</h4>
+                    <p>Next-generation architecture eliminating CNN bottlenecks for dynamic sign recognition. 99.8% validation accuracy.</p>
+                    <span style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">View Pipeline <i data-lucide="arrow-right" style="width:13px;height:13px;vertical-align:middle;"></i></span>
                 </a>
             </div>
 
             <h2 data-aos="fade-up">
-                <span class="section-num">06 · Translation</span>
+                <span class="section-num">05 · Translation</span>
                 Korean Sign Language Expansion
             </h2>
             <p data-aos="fade-up">
@@ -394,7 +310,7 @@
             </div>
 
             <h2 data-aos="fade-up">
-                <span class="section-num">07 · Results</span>
+                <span class="section-num">06 · Results</span>
                 The Outcome
             </h2>
             <p data-aos="fade-up">
@@ -426,21 +342,9 @@
                 </div>
             </div>
 
-            <h2 data-aos="fade-up">
-                <span class="section-num">08 · Roadmap</span>
-                Future Works
-            </h2>
-            <p data-aos="fade-up">
-                With the MediaPipe-GRU model complete, SignLingo's next chapter focuses on scale and depth.
-                I am currently preparing my <strong>undergraduate thesis defense</strong> around the GRU
-                architecture's design and evaluation. In parallel, I am working on
-                <strong>expanding the vocabulary</strong> — the dynamic model currently recognizes 40 words,
-                and the goal is to grow this substantially to cover a wider range of everyday signs
-                and conversational phrases.
-            </p>
 
             <h2 data-aos="fade-up">
-                <span class="section-num">09 · Stack</span>
+                <span class="section-num">07 · Stack</span>
                 Tech Stack
             </h2>
             <div class="row g-4 mb-5">

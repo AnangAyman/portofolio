@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8M3LLL7K6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-T8M3LLL7K6');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MediaPipe-GRU Inference Pipeline — A next-generation neural architecture for real-time dynamic sign language recognition. Research by Anang Ayman.">
+    <link rel="icon" href="static/favicon_final.png?v=2">
+    <title>MediaPipe-GRU Pipeline - Anang Ayman</title>
+
+    <!-- Open Graph (LinkedIn, WhatsApp, Slack, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://anang-ayman.vercel.app/project-gru.html">
+    <meta property="og:title" content="MediaPipe-GRU Pipeline - Anang Ayman">
+    <meta property="og:description" content="MediaPipe-GRU Inference Pipeline — A next-generation neural architecture for real-time dynamic sign language recognition. Research by Anang Ayman.">
+    <meta property="og:image" content="https://anang-ayman.vercel.app/static/thumbnail_og.jpeg">
+    <meta property="og:site_name" content="Anang Ayman Portfolio">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://anang-ayman.vercel.app/project-gru.html">
+    <meta name="twitter:title" content="MediaPipe-GRU Pipeline - Anang Ayman">
+    <meta name="twitter:description" content="MediaPipe-GRU Inference Pipeline — A next-generation neural architecture for real-time dynamic sign language recognition. Research by Anang Ayman.">
+    <meta name="twitter:image" content="https://anang-ayman.vercel.app/static/thumbnail_og.jpeg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Vercel Analytics -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+
+    <!-- Vercel Speed Insights -->
+    <script>
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "www9djv74t");
+    </script>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a id="back-btn" class="navbar-brand fw-bold" href="index.html#work" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                <i data-lucide="arrow-left" style="width:16px;height:16px;"></i> <span class="back-label">Back to Home</span>
+            </a>
+        </div>
+    </nav>
+
+    <header class="project-hero">
+        <div class="container">
+            <span class="proj-badge mb-3">Undergraduate Thesis</span>
+            <h1 data-aos="fade-up">MediaPipe-GRU Pipeline</h1>
+            <p class="project-tagline" data-aos="fade-up" data-aos-delay="100">
+                A next-generation inference architecture that eliminates CNN bottlenecks for real-time dynamic sign language recognition on edge devices.
+            </p>
+
+            <!-- Hero Metric Pills -->
+            <div class="hero-metrics" data-aos="fade-up" data-aos-delay="150">
+                <span class="hero-metric-pill">
+                    <i data-lucide="zap" style="width:14px;height:14px;"></i>
+                    <span class="pill-value">99.8%</span> Accuracy
+                </span>
+                <span class="hero-metric-pill">
+                    <i data-lucide="cpu" style="width:14px;height:14px;"></i>
+                    <span class="pill-value">Edge</span> Inference
+                </span>
+                <span class="hero-metric-pill">
+                    <i data-lucide="file-text" style="width:14px;height:14px;"></i>
+                    <span class="pill-value">In Progress</span> Research
+                </span>
+            </div>
+
+            <div data-aos="zoom-in" data-aos-delay="200">
+                <div class="hero-image-wrap">
+                    <img src="static/signlingo_full_gru_architecture.jpeg" onerror="this.src='static/Signlingo_thumbnail.png'" alt="MediaPipe-GRU Architecture Pipeline">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="meta-grid">
+            <div class="meta-item">
+                <h5>Role</h5>
+                <p>Lead Researcher / Developer</p>
+            </div>
+            <div class="meta-item">
+                <h5>Timeline</h5>
+                <p>Undergraduate Thesis</p>
+            </div>
+            <div class="meta-item">
+                <h5>Domain</h5>
+                <p>Computer Vision</p>
+            </div>
+            <div class="meta-item">
+                <h5>Core Tech</h5>
+                <p>TensorFlow, MediaPipe</p>
+            </div>
+        </div>
+
+        <article class="project-body">
+
+            <div class="pull-quote" data-aos="fade-up">
+                "The next-generation MediaPipe-GRU pipeline eliminates the CNN bottleneck entirely, processing raw
+                spatial landmarks through a stacked GRU network to achieve 99.8% validation accuracy on dynamic
+                sign language recognition — while maintaining strict real-time constraints for edge deployment."
+            </div>
+
+            <h2 data-aos="fade-up">
+                <span class="section-num">01 · Problem</span>
+                The Limitation
+            </h2>
+            <p data-aos="fade-up">
+                The first-generation <strong>Hybrid CNN-LSTM</strong> model achieved 95.3% accuracy on static sign
+                recognition, but dynamic signs — gestures that change over time to form words — required a
+                fundamentally different approach. Frame-by-frame CNN processing introduced computational
+                bottlenecks that conflicted with the strict real-time requirements of edge deployment on
+                consumer hardware.
+            </p>
+            <p data-aos="fade-up">
+                Furthermore, the CNN-based approach treated each frame independently before the LSTM layer,
+                losing critical inter-frame spatial relationships. A new architecture was needed — one that
+                could capture both the spatial structure and temporal dynamics of gestures in a unified,
+                lightweight pipeline.
+            </p>
+
+            <h2 data-aos="fade-up">
+                <span class="section-num">02 · Solution</span>
+                Architecture &amp; Methodology
+            </h2>
+            <p data-aos="fade-up">
+                The MediaPipe-GRU pipeline eliminates the CNN bottleneck entirely. Raw video frames are processed
+                through <strong>MediaPipe Holistic</strong> to extract 149 spatial landmarks from face, hands,
+                and upper body — capturing the full gesture context needed for accurate recognition. These
+                landmarks are <strong>shoulder-normalized</strong> for scale invariance, ensuring consistent
+                predictions regardless of camera distance or user positioning.
+            </p>
+            <p data-aos="fade-up">
+                The normalized landmark sequences are then fed into a <strong>stacked two-layer GRU network</strong>
+                that captures temporal gesture dynamics across 30-frame sequences. By processing spatial coordinates
+                directly instead of pixel data, the model achieves dramatically higher accuracy with a fraction
+                of the computational cost.
+            </p>
+
+            <!-- Landmark detection visual -->
+            <div class="showcase-block" data-aos="fade-up">
+                <img src="static/signlingo_dynamic.jpeg" alt="MediaPipe landmark detection across gesture frames">
+                <div class="caption">MediaPipe keypoints extracted across a dynamic gesture sequence</div>
+            </div>
+
+            <div class="feat-cards-grid" data-aos="fade-up">
+                <div class="feat-card">
+                    <div class="feat-card-icon"><i data-lucide="scan-face" style="width:18px;height:18px;"></i></div>
+                    <h4>Landmark Extraction</h4>
+                    <p>MediaPipe Holistic extracts 149 spatial keypoints per frame from face, hands, and upper body — replacing expensive CNN feature extraction.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-card-icon"><i data-lucide="move" style="width:18px;height:18px;"></i></div>
+                    <h4>Scale Normalization</h4>
+                    <p>Shoulder-based normalization ensures scale invariance, delivering consistent predictions regardless of camera distance or user positioning.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-card-icon"><i data-lucide="git-branch" style="width:18px;height:18px;"></i></div>
+                    <h4>Temporal Modeling</h4>
+                    <p>A stacked two-layer GRU captures gesture dynamics across 30-frame sequences, understanding how signs evolve over time.</p>
+                </div>
+            </div>
+
+            <h2 data-aos="fade-up">
+                <span class="section-num">03 · Results</span>
+                Key Findings
+            </h2>
+            <p data-aos="fade-up">
+                By replacing the CNN feature extractor with direct landmark coordinates, the architecture
+                achieved a significant leap in accuracy while simultaneously reducing computational requirements.
+                The model converged at epoch 38, demonstrating stable training dynamics with minimal overfitting.
+            </p>
+
+            <div class="stat-grid" data-aos="fade-up">
+                <div class="stat-card">
+                    <div class="stat-value">99.8%</div>
+                    <div class="stat-label">Validation Accuracy</div>
+                    <div class="stat-sub">Best at epoch 38</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">45ms</div>
+                    <div class="stat-label">Inference Speed</div>
+                    <div class="stat-sub">40-50ms per batch on CPU</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">&lt;25MB</div>
+                    <div class="stat-label">Model Weight</div>
+                    <div class="stat-sub">Ideal for web transmission</div>
+                </div>
+            </div>
+
+            <!-- Training curves -->
+            <div class="showcase-block" data-aos="fade-up">
+                <img src="static/signlingo_gru_training.jpeg" alt="GRU Model Training History — Loss and Accuracy curves">
+                <div class="caption">GRU training history: converging at 99.8% validation accuracy (best epoch 38)</div>
+            </div>
+
+            <p data-aos="fade-up" style="text-align:center; color: var(--text-secondary); font-style: italic; margin-top: 2rem;">
+                <i data-lucide="info" style="width:14px;height:14px;vertical-align:middle;margin-right:0.3rem;"></i>
+                Research paper currently in progress. This page will be updated upon completion.
+            </p>
+
+            <h2 data-aos="fade-up">
+                <span class="section-num">04 · Stack</span>
+                Tech Stack
+            </h2>
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">AI &amp; Processing</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="tech-badge"><i class="fab fa-python"></i> Python</span>
+                        <span class="tech-badge"><i class="fas fa-brain"></i> TensorFlow / Keras</span>
+                        <span class="tech-badge"><i class="fas fa-memory"></i> GRU</span>
+                        <span class="tech-badge"><i class="fas fa-hand-paper"></i> MediaPipe Holistic</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">Data &amp; Visualization</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="tech-badge"><i class="fas fa-camera"></i> OpenCV</span>
+                        <span class="tech-badge"><i class="fas fa-database"></i> NumPy</span>
+                        <span class="tech-badge"><i class="fas fa-chart-area"></i> Matplotlib</span>
+                    </div>
+                </div>
+            </div>
+
+        </article>
+
+        <div class="project-navigation">
+            <div class="text-start">
+                <span class="d-block text-secondary small mb-1" style="margin-left:0.5rem;">Previous Project</span>
+                <a href="project-research.html" class="nav-link-soft prev">
+                    <i data-lucide="arrow-left" style="width:16px;height:16px;"></i> CNN-LSTM Paper
+                </a>
+            </div>
+            <div class="text-end">
+                <span class="d-block text-secondary small mb-1" style="margin-right:0.5rem;">Next Project</span>
+                <a href="project-fluxbudget.html" class="nav-link-soft">
+                    Flux Budget App <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center py-5 border-top" data-aos="zoom-in">
+            <a href="projects.html" class="btn btn-outline btn-lg" style="padding:1rem 3rem;display:inline-flex;align-items:center;gap:0.6rem;">
+                View All Projects <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2025. <a href="index.html">Anang Ayman</a>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ duration: 800, once: true });</script>
+    <script>lucide.createIcons();</script>
+    <script src="js/back-nav.js"></script>
+    <script>
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+        });
+    </script>
+</body>
+
+</html>
