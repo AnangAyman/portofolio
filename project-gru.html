@@ -70,25 +70,29 @@
 
     <header class="project-hero">
         <div class="container">
-            <span class="proj-badge mb-3">Undergraduate Thesis</span>
+            <span class="proj-badge mb-3">Undergraduate Thesis · Submitted to JOIV</span>
             <h1 data-aos="fade-up">MediaPipe-GRU Pipeline</h1>
             <p class="project-tagline" data-aos="fade-up" data-aos-delay="100">
-                A next-generation inference architecture that eliminates CNN bottlenecks for real-time dynamic sign language recognition on edge devices.
+                Signer-independent evaluation of a lightweight MediaPipe-GRU model for BISINDO word recognition in low-resource environments.
             </p>
 
             <!-- Hero Metric Pills -->
             <div class="hero-metrics" data-aos="fade-up" data-aos-delay="150">
                 <span class="hero-metric-pill">
-                    <i data-lucide="zap" style="width:14px;height:14px;"></i>
-                    <span class="pill-value">99.8%</span> Accuracy
+                    <i data-lucide="user-check" style="width:14px;height:14px;"></i>
+                    <span class="pill-value">73.7%</span> New-Signer Acc
                 </span>
                 <span class="hero-metric-pill">
-                    <i data-lucide="cpu" style="width:14px;height:14px;"></i>
-                    <span class="pill-value">Edge</span> Inference
+                    <i data-lucide="hard-drive" style="width:14px;height:14px;"></i>
+                    <span class="pill-value">352.8 KB</span> Quantized LiteRT
+                </span>
+                <span class="hero-metric-pill">
+                    <i data-lucide="zap" style="width:14px;height:14px;"></i>
+                    <span class="pill-value">~87ms</span> on Intel Core i3
                 </span>
                 <span class="hero-metric-pill">
                     <i data-lucide="file-text" style="width:14px;height:14px;"></i>
-                    <span class="pill-value">In Progress</span> Research
+                    <span class="pill-value">In Revision</span> JOIV (Oct 2026)
                 </span>
             </div>
 
@@ -105,28 +109,27 @@
         <div class="meta-grid">
             <div class="meta-item">
                 <h5>Role</h5>
-                <p>Lead Researcher / Developer</p>
+                <p>First Author &amp; Lead Dev</p>
             </div>
             <div class="meta-item">
-                <h5>Timeline</h5>
-                <p>Undergraduate Thesis</p>
+                <h5>Status</h5>
+                <p>JOIV · In Revision (Dec 2026)</p>
             </div>
             <div class="meta-item">
-                <h5>Domain</h5>
-                <p>Computer Vision</p>
+                <h5>Dataset</h5>
+                <p>4,400 Sequences · 40 Words · 4 Signers</p>
             </div>
             <div class="meta-item">
                 <h5>Core Tech</h5>
-                <p>TensorFlow, MediaPipe</p>
+                <p>MediaPipe, GRU, LiteRT</p>
             </div>
         </div>
 
         <article class="project-body">
 
             <div class="pull-quote" data-aos="fade-up">
-                "The next-generation MediaPipe-GRU pipeline eliminates the CNN bottleneck entirely, processing raw
-                spatial landmarks through a stacked GRU network to achieve 99.8% validation accuracy on dynamic
-                sign language recognition — while maintaining strict real-time constraints for edge deployment."
+                "On a random split, the model hits 99.4% accuracy. On people it has never seen, it drops to 73.7% (±1.4).
+                That ~26-point gap is the real message: sign language accuracy measured on known signers does not carry over to new users."
             </div>
 
             <h2 data-aos="fade-up">
@@ -134,98 +137,102 @@
                 The Limitation
             </h2>
             <p data-aos="fade-up">
-                The first-generation <strong>Hybrid CNN-LSTM</strong> model achieved 95.3% accuracy on static sign
-                recognition, but dynamic signs — gestures that change over time to form words — required a
-                fundamentally different approach. Frame-by-frame CNN processing introduced computational
-                bottlenecks that conflicted with the strict real-time requirements of edge deployment on
-                consumer hardware.
+                Visitors who tried the SignLingo alphabet MVP (95.3% validation accuracy on 26 static letters) at an
+                entrepreneurship fair asked for <strong>whole words in motion</strong> rather than only letters. Meanwhile,
+                many Deaf users in Indonesia lack reliable internet or powerful GPUs — ruling out both heavy cloud
+                pipelines and large vision models.
             </p>
             <p data-aos="fade-up">
-                Furthermore, the CNN-based approach treated each frame independently before the LSTM layer,
-                losing critical inter-frame spatial relationships. A new architecture was needed — one that
-                could capture both the spatial structure and temporal dynamics of gestures in a unified,
-                lightweight pipeline.
+                Just as critically, many sign language papers evaluate on the same signers seen during training, producing
+                misleadingly high scores that fail to generalize to new users. The thesis tests whether a lightweight,
+                offline-capable model can genuinely generalize across unseen signers on a budget laptop.
             </p>
 
             <h2 data-aos="fade-up">
                 <span class="section-num">02 · Solution</span>
-                Architecture &amp; Methodology
+                Architecture &amp; Dataset
             </h2>
             <p data-aos="fade-up">
-                The MediaPipe-GRU pipeline eliminates the CNN bottleneck entirely. Raw video frames are processed
-                through <strong>MediaPipe Holistic</strong> to extract 149 spatial landmarks from face, hands,
-                and upper body — capturing the full gesture context needed for accurate recognition. These
-                landmarks are <strong>shoulder-normalized</strong> for scale invariance, ensuring consistent
-                predictions regardless of camera distance or user positioning.
+                The dataset spans <strong>4,400 sequences covering 40 BISINDO words</strong> (110 per word) from 4 signers
+                at 30 frames per sequence, with 55 duplicates and 7 unusable recordings removed and one mirrored signer
+                corrected. Two Deaf BISINDO users rated 360 sequences (moderate agreement, κ = 0.43), with most rejections
+                reflecting regional variation.
             </p>
             <p data-aos="fade-up">
-                The normalized landmark sequences are then fed into a <strong>stacked two-layer GRU network</strong>
-                that captures temporal gesture dynamics across 30-frame sequences. By processing spatial coordinates
-                directly instead of pixel data, the model achieves dramatically higher accuracy with a fraction
-                of the computational cost.
+                <strong>MediaPipe Holistic</strong> converts each frame into body, hand, and face landmarks. Rather than
+                feeding 447 raw coordinates — which acted like a signer fingerprint — I engineered
+                <strong>146 compact features per frame</strong> into a two-layer GRU (128 and 64 units; 145,832 parameters),
+                quantized to <strong>352.8 KB</strong> on LiteRT without requiring a full TensorFlow runtime.
             </p>
 
             <!-- Landmark detection visual -->
             <div class="showcase-block" data-aos="fade-up">
                 <img src="static/signlingo_dynamic.jpeg" alt="MediaPipe landmark detection across gesture frames">
-                <div class="caption">MediaPipe keypoints extracted across a dynamic gesture sequence</div>
+                <div class="caption">MediaPipe Holistic keypoints extracted across a 30-frame dynamic gesture sequence</div>
             </div>
 
             <div class="feat-cards-grid" data-aos="fade-up">
                 <div class="feat-card">
                     <div class="feat-card-icon"><i data-lucide="scan-face" style="width:18px;height:18px;"></i></div>
-                    <h4>Landmark Extraction</h4>
-                    <p>MediaPipe Holistic extracts 149 spatial keypoints per frame from face, hands, and upper body — replacing expensive CNN feature extraction.</p>
+                    <h4>146 Compact Features</h4>
+                    <p>Replaced 447 raw coordinates that allowed a simple classifier to identify signers 99.8% of the time — boosting unseen-signer accuracy from 63.7% to 73.7%.</p>
                 </div>
                 <div class="feat-card">
-                    <div class="feat-card-icon"><i data-lucide="move" style="width:18px;height:18px;"></i></div>
-                    <h4>Scale Normalization</h4>
-                    <p>Shoulder-based normalization ensures scale invariance, delivering consistent predictions regardless of camera distance or user positioning.</p>
+                    <div class="feat-card-icon"><i data-lucide="layers" style="width:18px;height:18px;"></i></div>
+                    <h4>Two-Layer GRU (145.8K params)</h4>
+                    <p>128 and 64 GRU units capture 30-frame temporal dynamics with a 352.8 KB quantized footprint ready for LiteRT edge execution.</p>
                 </div>
                 <div class="feat-card">
-                    <div class="feat-card-icon"><i data-lucide="git-branch" style="width:18px;height:18px;"></i></div>
-                    <h4>Temporal Modeling</h4>
-                    <p>A stacked two-layer GRU captures gesture dynamics across 30-frame sequences, understanding how signs evolve over time.</p>
+                    <div class="feat-card-icon"><i data-lucide="user-check" style="width:18px;height:18px;"></i></div>
+                    <h4>Deaf Rater Validation</h4>
+                    <p>Two Deaf BISINDO users audited 360 sequences (κ = 0.43), surfacing regional sign variation as an explicit study limitation.</p>
                 </div>
             </div>
 
             <h2 data-aos="fade-up">
                 <span class="section-num">03 · Results</span>
-                Key Findings
+                Key Findings &amp; Peer Review
             </h2>
             <p data-aos="fade-up">
-                By replacing the CNN feature extractor with direct landmark coordinates, the architecture
-                achieved a significant leap in accuracy while simultaneously reducing computational requirements.
-                The model converged at epoch 38, demonstrating stable training dynamics with minimal overfitting.
+                Leaving one signer out at a time exposed the true generalization gap between known and unseen users.
+                When repeated runs did not support our initial claim about face and head features, we openly withdrew
+                that claim. After two JOIV reviewers raised <strong>45 points</strong>, I led the revision — responding
+                to every point with rerun experiments, text changes, or explicit limitations, and reframing the paper as
+                a feasibility study.
             </p>
 
             <div class="stat-grid" data-aos="fade-up">
                 <div class="stat-card">
-                    <div class="stat-value">99.8%</div>
-                    <div class="stat-label">Validation Accuracy</div>
-                    <div class="stat-sub">Best at epoch 38</div>
+                    <div class="stat-value">73.7%</div>
+                    <div class="stat-label">Unseen Signers (±1.4)</div>
+                    <div class="stat-sub">vs. 99.4% on random split</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">45ms</div>
-                    <div class="stat-label">Inference Speed</div>
-                    <div class="stat-sub">40-50ms per batch on CPU</div>
+                    <div class="stat-value">352.8 KB</div>
+                    <div class="stat-label">Quantized Model</div>
+                    <div class="stat-sub">LiteRT · 145,832 params</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">&lt;25MB</div>
-                    <div class="stat-label">Model Weight</div>
-                    <div class="stat-sub">Ideal for web transmission</div>
+                    <div class="stat-value">~87ms</div>
+                    <div class="stat-label">Core i3 Latency</div>
+                    <div class="stat-sub">436 MB peak memory</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">63.7→73.7%</div>
+                    <div class="stat-label">Compact Feature Gain</div>
+                    <div class="stat-sub">vs. raw coordinates</div>
                 </div>
             </div>
 
             <!-- Training curves -->
             <div class="showcase-block" data-aos="fade-up">
                 <img src="static/signlingo_gru_training.jpeg" alt="GRU Model Training History — Loss and Accuracy curves">
-                <div class="caption">GRU training history: converging at 99.8% validation accuracy (best epoch 38)</div>
+                <div class="caption">Random-split training curves illustrate rapid convergence — underscoring why signer-independent evaluation (73.7% ±1.4) is essential.</div>
             </div>
 
             <p data-aos="fade-up" style="text-align:center; color: var(--text-secondary); font-style: italic; margin-top: 2rem;">
                 <i data-lucide="info" style="width:14px;height:14px;vertical-align:middle;margin-right:0.3rem;"></i>
-                Research paper currently in progress. This page will be updated upon completion.
+                Submitted to JOIV (International Journal on Informatics Visualization) on 19 Oct 2026; currently in revision after peer review. Limitations: 4 signers (3 non-native), isolated words only; live accuracy and energy use not yet measured.
             </p>
 
             <h2 data-aos="fade-up">

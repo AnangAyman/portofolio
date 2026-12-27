@@ -83,15 +83,15 @@
             <div class="hero-metrics" data-aos="fade-up" data-aos-delay="150">
                 <span class="hero-metric-pill">
                     <i data-lucide="trending-up" style="width:14px;height:14px;"></i>
-                    <span class="pill-value">99.8%</span> Accuracy
+                    <span class="pill-value">95.3%</span> Alphabet Accuracy
                 </span>
                 <span class="hero-metric-pill">
                     <i data-lucide="zap" style="width:14px;height:14px;"></i>
-                    <span class="pill-value">40–50ms</span> Inference
+                    <span class="pill-value">&lt;50ms</span> Inference
                 </span>
                 <span class="hero-metric-pill">
-                    <i data-lucide="hard-drive" style="width:14px;height:14px;"></i>
-                    <span class="pill-value">&lt;25MB</span> Model Size
+                    <i data-lucide="user-check" style="width:14px;height:14px;"></i>
+                    <span class="pill-value">~80</span> Users Tested
                 </span>
                 <span class="hero-metric-pill">
                     <i data-lucide="users" style="width:14px;height:14px;"></i>
@@ -266,7 +266,7 @@
                 <a href="project-gru.html" class="feat-card" style="text-decoration:none;color:inherit;cursor:pointer;">
                     <div class="feat-card-icon"><i data-lucide="cpu" style="width:18px;height:18px;"></i></div>
                     <h4>MediaPipe-GRU Pipeline</h4>
-                    <p>Next-generation architecture eliminating CNN bottlenecks for dynamic sign recognition. 99.8% validation accuracy.</p>
+                    <p>Signer-independent evaluation for whole-word BISINDO recognition on low-resource devices. 73.7% accuracy on unseen signers (vs. 99.4% random split).</p>
                     <span style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">View Pipeline <i data-lucide="arrow-right" style="width:13px;height:13px;vertical-align:middle;"></i></span>
                 </a>
             </div>
@@ -318,27 +318,33 @@
                 low-resource communities — without sacrificing accuracy or responsiveness.
             </p>
 
+            <p data-aos="fade-up">
+                Around 80 users tried the SignLingo MVP (about 30 users plus ~50 visitors at an entrepreneurship fair).
+                Their core feedback was clear: they wanted <strong>whole words, not just letters</strong>, and a mobile-friendly
+                experience. That signal directly drove my undergraduate thesis on lightweight, signer-independent word recognition.
+            </p>
+
             <!-- Stat Grid -->
             <div class="stat-grid" data-aos="fade-up">
                 <div class="stat-card">
                     <div class="stat-value">95.3%</div>
-                    <div class="stat-label">Static Model Accuracy</div>
-                    <div class="stat-sub">CNN-LSTM · BISINDO alphabet</div>
+                    <div class="stat-label">Alphabet Model Accuracy</div>
+                    <div class="stat-sub">CNN-LSTM · 26 BISINDO letters</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">99.8%</div>
-                    <div class="stat-label">Dynamic Model Accuracy</div>
-                    <div class="stat-sub">MediaPipe-GRU · Dynamic signs</div>
+                    <div class="stat-value">73.7%</div>
+                    <div class="stat-label">New-Signer Word Accuracy</div>
+                    <div class="stat-sub">MediaPipe-GRU · vs. 99.4% random split</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">45ms</div>
-                    <div class="stat-label">Avg Inference Time</div>
-                    <div class="stat-sub">40–50ms range</div>
+                    <div class="stat-value">&lt;50ms</div>
+                    <div class="stat-label">Alphabet Inference</div>
+                    <div class="stat-sub">~87ms for GRU on Intel Core i3</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value">4GB</div>
-                    <div class="stat-label">Min RAM Target</div>
-                    <div class="stat-sub">No GPU required</div>
+                    <div class="stat-value">~80</div>
+                    <div class="stat-label">Early Users Tested</div>
+                    <div class="stat-sub">~30 users + ~50 fair visitors</div>
                 </div>
             </div>
 
