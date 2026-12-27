@@ -1,8 +1,15 @@
 {
   "rewrites": [
     {
+      "source": "/eng",
+      "destination": "/eng.html"
+    }
+  ],
+  "redirects": [
+    {
       "source": "/pm",
-      "destination": "/pm.html"
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

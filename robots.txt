@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anang-ayman.vercel.app/sitemap.xml

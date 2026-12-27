@@ -5,7 +5,7 @@
  *
  * Values:
  *   ?from=main    → "Back to Home"    → index.html#work
- *   ?from=pm      → "Back to Home"    → pm.html#work
+ *   ?from=eng     → "Back to Home"    → eng.html#work
  *   ?from=archive → "Back to Library" → projects.html
  *   (none/other)  → "Back to Home"    → index.html#work  (safe default)
  */
@@ -21,8 +21,8 @@
     if (from === 'archive') {
         backBtn.href = 'projects.html';
         if (label) label.textContent = 'Back to Library';
-    } else if (from === 'pm') {
-        backBtn.href = 'pm.html#work';
+    } else if (from === 'eng') {
+        backBtn.href = 'eng.html#work';
         if (label) label.textContent = 'Back to Home';
     } else {
         // 'main' or anything else — default to main portfolio
