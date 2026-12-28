@@ -270,8 +270,9 @@ document.addEventListener('DOMContentLoaded', function () {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         if (this.getAttribute('data-bs-toggle') === 'dropdown') return;
-        e.preventDefault();
         const targetId = this.getAttribute('href');
+        if (!targetId || targetId === '#' || !targetId.startsWith('#')) return;
+        e.preventDefault();
         const targetElement = document.querySelector(targetId);
 
         if (targetElement) {
