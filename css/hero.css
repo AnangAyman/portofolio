@@ -140,9 +140,44 @@
     transition: all 0.2s ease;
 }
 
-.hero-socials a:hover {
+.hero-socials a:hover,
+.hero-socials a:focus-visible {
     color: var(--text-primary);
     transform: translateY(-2px);
+    outline: none;
+}
+
+.hero-socials a[aria-label="GitHub"]:hover,
+.hero-socials a[aria-label="GitHub"]:focus-visible {
+    color: #ffffff;
+}
+
+.hero-socials a[aria-label="LinkedIn"]:hover,
+.hero-socials a[aria-label="LinkedIn"]:focus-visible {
+    color: #0a66c2;
+}
+
+.hero-socials a[aria-label="Email"]:hover,
+.hero-socials a[aria-label="Email"]:focus-visible {
+    color: #38bdf8;
+}
+
+.hero-socials a[aria-label="Instagram"] i {
+    display: inline-block;
+}
+
+.hero-socials a[aria-label="Instagram"]:hover i,
+.hero-socials a[aria-label="Instagram"]:focus-visible i {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-socials a[aria-label="Spotify"]:hover,
+.hero-socials a[aria-label="Spotify"]:focus-visible {
+    color: #1db954;
 }
 
 .social-separator {
