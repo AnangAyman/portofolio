@@ -112,14 +112,14 @@
 
 /* Bullet separator — attached to current item so it wraps correctly */
 .skills-languages-list li::after {
-    content: ' ·';
-    margin-left: 0.5rem;
+    content: '·';
+    margin: 0 0.65rem;
     color: var(--text-tertiary);
 }
 
 .skills-languages-list li:last-child::after {
     content: '';
-    margin-left: 0;
+    margin: 0;
 }
 
 /* ----------------------------------------
