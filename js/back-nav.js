@@ -25,7 +25,7 @@
         backBtn.href = 'eng.html#work';
         if (label) label.textContent = 'Back to Home';
     } else {
-        // 'main' or anything else — default to main portfolio
+        // 'main' or anything else: default to main portfolio
         backBtn.href = 'index.html#work';
         if (label) label.textContent = 'Back to Home';
     }

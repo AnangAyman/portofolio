@@ -16,7 +16,7 @@
 /* Single experience entry */
 .experience-entry {
     display: grid;
-    grid-template-columns: 140px 1fr;
+    grid-template-columns: 185px 1fr;
     gap: 1.5rem;
     padding: 1.5rem;
     border-radius: 12px;

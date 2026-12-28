@@ -16,13 +16,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/static/favicon_final.png?v=2">
     <title>All Projects - Anang Ayman</title>
-    <meta name="description" content="Project Library of Anang Ayman — A collection of my experiments, research, and applications in software engineering, backend systems, and AI.">
+    <meta name="description" content="Project Library of Anang Ayman: a collection of experiments, research, and applications in product, software engineering, backend systems, and AI.">
     <link rel="canonical" href="https://anang-ayman.vercel.app/projects.html">
     <!-- Open Graph (LinkedIn, WhatsApp, Slack, etc.) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://anang-ayman.vercel.app/projects.html">
     <meta property="og:title" content="Project Library - Anang Ayman">
-    <meta property="og:description" content="Project Library of Anang Ayman — A collection of my experiments, research, and applications in software engineering, backend systems, and AI.">
+    <meta property="og:description" content="Project Library of Anang Ayman: a collection of experiments, research, and applications in product, software engineering, backend systems, and AI.">
     <meta property="og:image" content="https://anang-ayman.vercel.app/static/thumbnail_og_pm.jpeg">
     <meta property="og:site_name" content="Anang Ayman Portfolio">
 
@@ -30,7 +30,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://anang-ayman.vercel.app/projects.html">
     <meta name="twitter:title" content="Project Library - Anang Ayman">
-    <meta name="twitter:description" content="Project Library of Anang Ayman — A collection of my experiments, research, and applications in software engineering, backend systems, and AI.">
+    <meta name="twitter:description" content="Project Library of Anang Ayman: a collection of experiments, research, and applications in product, software engineering, backend systems, and AI.">
     <meta name="twitter:image" content="https://anang-ayman.vercel.app/static/thumbnail_og_pm.jpeg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -80,7 +80,7 @@
             <!-- 1. Featured Flagships -->
             <div class="typographic-header" data-aos="fade-up">
                 <span class="header-number">01</span>
-                <span class="header-divider">—</span>
+                <span class="header-divider">/</span>
                 Featured Work
             </div>
 
@@ -91,11 +91,12 @@
                         <img src="static/Signlingo_thumbnail.png" alt="Signlingo">
                     </div>
                     <div class="archive-list-content">
-                        <div class="archive-list-category">Browser-Based AI / Computer Vision</div>
+                        <div class="archive-list-category">Product Discovery / Computer Vision</div>
                         <h3 class="archive-list-title">SignLingo AI <i class="fas fa-arrow-right archive-link-icon"></i></h3>
-                        <p class="archive-list-desc">A real-time, browser-based sign language recognition engine utilizing MediaPipe Holistic and CNN-LSTM Architecture.</p>
+                        <p class="archive-list-desc">BISINDO learning MVP tested with ~80 people. 26-letter CNN-LSTM model hit 95.3% validation accuracy (&lt;50 ms webcam latency) inside a Flask web platform; KSL expansion in progress.</p>
                         <div class="archive-tech-stack">
                             <span class="archive-tech-pill">CNN-LSTM</span>
+                            <span class="archive-tech-pill">Flask</span>
                         </div>
                     </div>
                 </a>
@@ -108,9 +109,10 @@
                     <div class="archive-list-content">
                         <div class="archive-list-category">Backend Architecture / Security</div>
                         <h3 class="archive-list-title">Custom OIDC Provider <i class="fas fa-arrow-right archive-link-icon"></i></h3>
-                        <p class="archive-list-desc">A secure, containerized OpenID Connect Identity Provider. Engineered from scratch using Flask and Authlib.</p>
+                        <p class="archive-list-desc">Centralized OAuth 2.0 / OIDC SSO server on Flask, Docker, and GCP migrating 1,000+ active users with zero downtime or forced password resets.</p>
                         <div class="archive-tech-stack">
                             <span class="archive-tech-pill">Flask / Authlib</span>
+                            <span class="archive-tech-pill">GCP</span>
                         </div>
                     </div>
                 </a>
@@ -119,7 +121,7 @@
             <!-- 2. Machine Learning & AI -->
             <div class="typographic-header" data-aos="fade-up">
                 <span class="header-number">02</span>
-                <span class="header-divider">—</span>
+                <span class="header-divider">/</span>
                 Machine Learning & AI
             </div>
 
@@ -148,9 +150,9 @@
                     <div class="archive-list-content">
                         <div class="archive-list-category">Generative AI Tool</div>
                         <h3 class="archive-list-title">AI CV Improver <i class="fas fa-arrow-right archive-link-icon"></i></h3>
-                        <p class="archive-list-desc">Uses Bloom-560m and DistilBERT to parse resumes and generate strict ATS-friendly improvements with heuristic scoring.</p>
+                        <p class="archive-list-desc">Fine-tuned Qwen2.5-1.5B-Instruct (LoRA) web app with a 100-point heuristic scoring engine for ATS-friendly resume bullet rewrites.</p>
                         <div class="archive-tech-stack">
-                            <span class="archive-tech-pill">Bloom-560m</span>
+                            <span class="archive-tech-pill">Qwen2.5-1.5B</span>
                             <span class="archive-tech-pill">Flask</span>
                         </div>
                     </div>
@@ -163,8 +165,8 @@
                     </div>
                     <div class="archive-list-content">
                         <div class="archive-list-category">Automation/NLP</div>
-                        <h3 class="archive-list-title">Intelligent Discord Auto-Moderator <i class="fas fa-arrow-right archive-link-icon"></i></h3>
-                        <p class="archive-list-desc">A highly concurrent Python bot leveraging DistilBERT to detect toxicity and spam 24/7 with a 0.94 recall.</p>
+                        <h3 class="archive-list-title">Discord Toxicity Moderator <i class="fas fa-arrow-right archive-link-icon"></i></h3>
+                        <p class="archive-list-desc">Local-deployment Python bot using fine-tuned DistilBERT for toxicity detection only, reaching 0.94 recall on the toxic class.</p>
                         <div class="archive-tech-stack">
                             <span class="archive-tech-pill">DistilBERT</span>
                             <span class="archive-tech-pill">Discord.py</span>
@@ -179,8 +181,8 @@
                     </div>
                     <div class="archive-list-content">
                         <div class="archive-list-category">Academic Research</div>
-                        <h3 class="archive-list-title">Hybrid CNN-LSTM Signature <i class="fas fa-arrow-right archive-link-icon"></i></h3>
-                        <p class="archive-list-desc">A formal academic approach to designing a lightweight neural network architecture for Sign Language Recognition on extreme low-resource edge devices constraint by thermal throttling.</p>
+                        <h3 class="archive-list-title">Hybrid CNN-LSTM Paper <i class="fas fa-arrow-right archive-link-icon"></i></h3>
+                        <p class="archive-list-desc">Formal research on a lightweight CNN-LSTM architecture for 26-letter static BISINDO recognition on resource-constrained devices (95.3% validation accuracy, &lt;50 ms).</p>
                         <div class="archive-tech-stack">
                             <span class="archive-tech-pill">Paper</span>
                             <span class="archive-tech-pill">Deep Learning</span>
@@ -194,9 +196,9 @@
                         <img src="static/signlingo_full_gru_architecture.jpeg" style="object-position: top;" alt="GRU Pipeline" onerror="this.src='static/Signlingo_thumbnail.png'">
                     </div>
                     <div class="archive-list-content">
-                        <div class="archive-list-category">Undergraduate Thesis</div>
+                        <div class="archive-list-category">Undergraduate Thesis · In Revision (JOIV)</div>
                         <h3 class="archive-list-title">MediaPipe-GRU Pipeline <i class="fas fa-arrow-right archive-link-icon"></i></h3>
-                        <p class="archive-list-desc">A next-generation inference architecture eliminating CNN bottlenecks for real-time dynamic sign language recognition on edge devices.</p>
+                        <p class="archive-list-desc">40-word BISINDO feasibility study: 73.7% (±1.4) unseen-signer accuracy (vs. 99.4% random split), ~87 ms latency, 436 MB peak RAM, 352.8 KB quantized LiteRT. Submitted Oct. 19, 2026 (in revision).</p>
                         <div class="archive-tech-stack">
                             <span class="archive-tech-pill">GRU</span>
                             <span class="archive-tech-pill">MediaPipe</span>
@@ -208,7 +210,7 @@
             <!-- 3. Software Engineering -->
             <div class="typographic-header" data-aos="fade-up">
                 <span class="header-number">03</span>
-                <span class="header-divider">—</span>
+                <span class="header-divider">/</span>
                 Software Engineering
             </div>
 

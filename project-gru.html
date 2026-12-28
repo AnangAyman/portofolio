@@ -13,7 +13,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MediaPipe-GRU Inference Pipeline — A next-generation neural architecture for real-time dynamic sign language recognition. Research by Anang Ayman.">
+    <meta name="description" content="MediaPipe-GRU Inference Pipeline: a lightweight neural architecture for dynamic BISINDO word recognition. Research by Anang Ayman.">
     <link rel="icon" href="static/favicon_final.png?v=2">
     <title>MediaPipe-GRU Pipeline - Anang Ayman</title>
     <link rel="canonical" href="https://anang-ayman.vercel.app/project-gru.html">
@@ -21,7 +21,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://anang-ayman.vercel.app/project-gru.html">
     <meta property="og:title" content="MediaPipe-GRU Pipeline - Anang Ayman">
-    <meta property="og:description" content="MediaPipe-GRU Inference Pipeline — A next-generation neural architecture for real-time dynamic sign language recognition. Research by Anang Ayman.">
+    <meta property="og:description" content="MediaPipe-GRU Inference Pipeline: a lightweight neural architecture for dynamic BISINDO word recognition. Research by Anang Ayman.">
     <meta property="og:image" content="https://anang-ayman.vercel.app/static/thumbnail_og_pm.jpeg">
     <meta property="og:site_name" content="Anang Ayman Portfolio">
 
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://anang-ayman.vercel.app/project-gru.html">
     <meta name="twitter:title" content="MediaPipe-GRU Pipeline - Anang Ayman">
-    <meta name="twitter:description" content="MediaPipe-GRU Inference Pipeline — A next-generation neural architecture for real-time dynamic sign language recognition. Research by Anang Ayman.">
+    <meta name="twitter:description" content="MediaPipe-GRU Inference Pipeline: a lightweight neural architecture for dynamic BISINDO word recognition. Research by Anang Ayman.">
     <meta name="twitter:image" content="https://anang-ayman.vercel.app/static/thumbnail_og_pm.jpeg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -139,7 +139,7 @@
             <p data-aos="fade-up">
                 Visitors who tried the SignLingo alphabet MVP (95.3% validation accuracy on 26 static letters) at an
                 entrepreneurship fair asked for <strong>whole words in motion</strong> rather than only letters. Meanwhile,
-                many Deaf users in Indonesia lack reliable internet or powerful GPUs — ruling out both heavy cloud
+                many Deaf users in Indonesia lack reliable internet or powerful GPUs, ruling out both heavy cloud
                 pipelines and large vision models.
             </p>
             <p data-aos="fade-up">
@@ -160,7 +160,7 @@
             </p>
             <p data-aos="fade-up">
                 <strong>MediaPipe Holistic</strong> converts each frame into body, hand, and face landmarks. Rather than
-                feeding 447 raw coordinates — which acted like a signer fingerprint — I engineered
+                feeding 447 raw coordinates (which acted like a signer fingerprint), I engineered
                 <strong>146 compact features per frame</strong> into a two-layer GRU (128 and 64 units; 145,832 parameters),
                 quantized to <strong>352.8 KB</strong> on LiteRT without requiring a full TensorFlow runtime.
             </p>
@@ -175,7 +175,7 @@
                 <div class="feat-card">
                     <div class="feat-card-icon"><i data-lucide="scan-face" style="width:18px;height:18px;"></i></div>
                     <h4>146 Compact Features</h4>
-                    <p>Replaced 447 raw coordinates that allowed a simple classifier to identify signers 99.8% of the time — boosting unseen-signer accuracy from 63.7% to 73.7%.</p>
+                    <p>Replaced 447 raw coordinates (on which a simple classifier identified signers at 99.8%) with 146 compact features, lifting unseen-signer accuracy from 63.7% to 73.7% without claiming zero signer leakage.</p>
                 </div>
                 <div class="feat-card">
                     <div class="feat-card-icon"><i data-lucide="layers" style="width:18px;height:18px;"></i></div>
@@ -196,7 +196,7 @@
             <p data-aos="fade-up">
                 Leaving one signer out at a time exposed the true generalization gap between known and unseen users.
                 When repeated runs did not support our initial claim about face and head features, we openly withdrew
-                that claim. After two JOIV reviewers raised <strong>45 points</strong>, I led the revision — responding
+                that claim. After two JOIV reviewers raised <strong>45 points</strong>, I led the revision, responding
                 to every point with rerun experiments, text changes, or explicit limitations, and reframing the paper as
                 a feasibility study.
             </p>
@@ -226,8 +226,8 @@
 
             <!-- Training curves -->
             <div class="showcase-block" data-aos="fade-up">
-                <img src="static/signlingo_gru_training.jpeg" alt="GRU Model Training History — Loss and Accuracy curves">
-                <div class="caption">Random-split training curves illustrate rapid convergence — underscoring why signer-independent evaluation (73.7% ±1.4) is essential.</div>
+                <img src="static/signlingo_gru_training.jpeg" alt="GRU Model Training History: Loss and Accuracy curves">
+                <div class="caption">Random-split training curves illustrate rapid convergence, underscoring why signer-independent evaluation (73.7% ±1.4) is essential.</div>
             </div>
 
             <p data-aos="fade-up" style="text-align:center; color: var(--text-secondary); font-style: italic; margin-top: 2rem;">
@@ -286,7 +286,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p>© 2025. <a href="index.html">Anang Ayman</a>. All rights reserved.</p>
+            <p>© 2026. <a href="index.html">Anang Ayman</a>. All rights reserved.</p>
         </div>
     </footer>
 

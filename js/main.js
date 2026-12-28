@@ -133,6 +133,137 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
+
+    // ── 4-Block Case Study Modal ─────────────────────────────────────────────
+    const caseStudies = {
+        signlingo: {
+            eyebrow: 'Featured Case Study · Product Owner, Scrum Master & Lead Developer',
+            title: 'SignLingo AI',
+            meta: 'Feb. 2025 - Present · BISINDO MVP & Korean Sign Language Expansion',
+            blocks: [
+                {
+                    label: '01 · Problem',
+                    text: 'Learners practicing Indonesian Sign Language (BISINDO) lacked interactive, low-cost tools that give real-time gesture feedback on ordinary webcams without specialized hardware.'
+                },
+                {
+                    label: '02 · Why It Was Hard',
+                    text: 'Coordinating a 10-person student team on fast sprint cycles while making computer vision run smoothly under <50 ms on low-end, blurry webcams rather than clean studio footage.'
+                },
+                {
+                    label: '03 · Key Trade-off / Decision',
+                    text: 'Shipped a letter-only, web-based MVP first (with noise/blur augmentation and Duolingo-style gamification: EXP, streaks, virtual shop, leaderboards) to test demand fast instead of over-building full-sentence recognition upfront. When ~80 testers consistently asked for whole words over isolated letters, pivoted research focus directly into the follow-on word-recognition thesis.'
+                },
+                {
+                    label: '04 · Outcome & Status',
+                    text: 'Working web MVP tested with ~80 people; 26-letter CNN-LSTM hit 95.3% validation accuracy at <50 ms webcam latency. Korean Sign Language expansion (revamped DB, UX, gamification with an international team of 3) is currently in progress.'
+                }
+            ],
+            tags: ['Product Discovery', 'Agile / Scrum', 'Flask', 'Computer Vision', 'CNN-LSTM'],
+            note: 'Alphabet MVP metrics (95.3%, <50 ms) are separate from the 40-word thesis model.',
+            href: 'project-signlingo.html?from=main',
+            ctaLabel: 'Read Full Deep Dive'
+        },
+        oidc: {
+            eyebrow: 'Proprietary Systems Case Study · Backend Engineer Intern',
+            title: 'Custom OIDC Identity Provider (Digital Agri Solutions)',
+            meta: 'Oct. 2024 - Sept. 2025 · Melbourne, Australia (Remote)',
+            blocks: [
+                {
+                    label: '01 · Problem',
+                    text: 'Aging SHA-256 authentication lacked standardized authorization protocols, blocking safe integration across internal web and mobile products.'
+                },
+                {
+                    label: '02 · Why It Was Hard',
+                    text: 'Replacing authentication in production without forcing disruptive mass password resets or locking out 1,000+ active users across legacy table schemas.'
+                },
+                {
+                    label: '03 · Key Trade-off / Decision',
+                    text: 'Enforced OAuth 2.0 / OIDC with PKCE, brute-force lockouts, strict scope-based API access, and token revocation (plus trusted first-party bypass of redundant consent screens). Used a dynamic login interceptor to upgrade legacy SHA-256 passwords to Werkzeug cryptographic hashes silently on successful login, paired with memory-efficient, rollback-safe SQLAlchemy batch ETL.'
+                },
+                {
+                    label: '04 · Outcome & Status',
+                    text: 'Migrated 1,000+ active users with zero downtime and zero forced password resets from QA to production, validated with PyTest and Postman, unblocking multi-product SSO integration.'
+                }
+            ],
+            tags: ['Systems Architecture', 'OAuth 2.0 / OIDC', 'Zero-Downtime Migration', 'GCP'],
+            note: 'Source code is proprietary (no public repo).',
+            href: 'project-oidc.html?from=main',
+            ctaLabel: 'View Architecture Page'
+        }
+    };
+
+    const csModal = document.getElementById('case-study-modal');
+    if (csModal) {
+        const csEyebrow = document.getElementById('cs-modal-eyebrow');
+        const csTitle = document.getElementById('cs-modal-title');
+        const csMeta = document.getElementById('cs-modal-meta');
+        const csBlocks = document.getElementById('cs-modal-blocks');
+        const csTags = document.getElementById('cs-modal-tags');
+        const csNote = document.getElementById('cs-modal-note');
+        const csLink = document.getElementById('cs-modal-link');
+        const csCloseBtn = csModal.querySelector('.cs-modal-close');
+        const csBackdrop = csModal.querySelector('.cs-modal-backdrop');
+        let lastTrigger = null;
+
+        function openCaseStudy(id, triggerEl) {
+            const data = caseStudies[id];
+            if (!data) return;
+            lastTrigger = triggerEl || null;
+
+            csEyebrow.textContent = data.eyebrow;
+            csTitle.textContent = data.title;
+            csMeta.textContent = data.meta;
+            csBlocks.innerHTML = '';
+            data.blocks.forEach(block => {
+                const div = document.createElement('div');
+                div.className = 'cs-block';
+                const label = document.createElement('span');
+                label.className = 'cs-block-label';
+                label.textContent = block.label;
+                const p = document.createElement('p');
+                p.textContent = block.text;
+                div.appendChild(label);
+                div.appendChild(p);
+                csBlocks.appendChild(div);
+            });
+            csTags.innerHTML = '';
+            data.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'tech-pill';
+                span.textContent = tag;
+                csTags.appendChild(span);
+            });
+            csNote.textContent = data.note || '';
+            csLink.href = data.href;
+            csLink.innerHTML = `${data.ctaLabel} <i class="fas fa-arrow-right ms-2"></i>`;
+
+            csModal.classList.add('open');
+            csModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            csCloseBtn.focus();
+        }
+
+        function closeCaseStudy() {
+            csModal.classList.remove('open');
+            csModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (lastTrigger) lastTrigger.focus();
+        }
+
+        document.querySelectorAll('[data-case-study]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                openCaseStudy(btn.getAttribute('data-case-study'), btn);
+            });
+        });
+
+        csCloseBtn.addEventListener('click', closeCaseStudy);
+        csBackdrop.addEventListener('click', closeCaseStudy);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && csModal.classList.contains('open')) {
+                closeCaseStudy();
+            }
+        });
+    }
 });
 
 // Smooth scrolling for navigation links (skip dropdown toggles)

@@ -1,4 +1,4 @@
-// Journey Page — Explorer's Journal JS
+// Journey Page: Explorer's Journal JS
 // Handles: AOS init, chapter divider animations, navbar scroll effect
 
 document.addEventListener('DOMContentLoaded', function () {
